@@ -211,7 +211,7 @@ Consider what happens when the model encounters a clinical decision flowchart<su
 </p>
 
 ```
-  PaddleOCR-VL (0.9B)                      GPT-4o (~200B+)
+  PaddleOCR-VL (0.9B params)               DocVision: GPT-4o (~200B+ params)
   ────────────────────                     ─────────────────
   Reads text in each box:                  Understands the decision logic:
                                            
@@ -289,6 +289,15 @@ Every page produces verbatim text plus structured annotations for visual element
 </p>
 
 *DocVision's extracted output:*
+
+NT-proBNP (pg/ml)
+Men Women
+<60 years >75 >125
+60-69 years >125 >175
+70-79 years >175 >225
+>80 years >250 >250
+>
+>
 ```markdown
 [TABLE]
 | Age group   | NT-proBNP Men (pg/mL)  | NT-proBNP Women (pg/mL)  |
@@ -298,6 +307,18 @@ Every page produces verbatim text plus structured annotations for visual element
 | 70–79 years | >175                   | >225                     |
 | >80 years   | >250                   | >250                     |
 ```
+
+```
+Regular OCR                            DocVision
+────────────────────                   ─────────────────
+Age group NT-proBNP (pg/ml)            | Age group   | NT-proBNP Men (pg/mL)  | NT-proBNP Women (pg/mL)  |
+Men Women                              |-------------|------------------------|--------------------------|
+<60 years >75 >125                     | <60 years   | >75                    | >125                     |
+60-69 years >125 >175                  | 60–69 years | >125                   | >175                     |
+70-79 years >175 >225                  | 70–79 years | >175                   | >225                     |
+>80 years >250 >250                    | >80 years   | >250                   | >250                     |
+```
+                                
 
 The nested "Men" / "Women" sub-headers under "NT-proBNP (pg/mL)" are flattened into
 self-contained column names — every cell value is unambiguously tied to its row and column.

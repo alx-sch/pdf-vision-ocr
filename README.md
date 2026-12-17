@@ -298,7 +298,6 @@ Men Women
 >80 years >250 >250
 ```
 
-
 *DocVision's extracted output:*
 ```markdown
 [TABLE]

@@ -288,16 +288,18 @@ Every page produces verbatim text plus structured annotations for visual element
   <br>Age- and sex-adjusted NT-proBNP thresholds with nested column headers.<sup><a href="#footnote6">[6]</a></span>
 </p>
 
-*DocVision's extracted output:*
-
+*Regular OCR output:*
+```
 NT-proBNP (pg/ml)
 Men Women
 <60 years >75 >125
 60-69 years >125 >175
 70-79 years >175 >225
 >80 years >250 >250
->
->
+```
+
+
+*DocVision's extracted output:*
 ```markdown
 [TABLE]
 | Age group   | NT-proBNP Men (pg/mL)  | NT-proBNP Women (pg/mL)  |
@@ -307,19 +309,7 @@ Men Women
 | 70–79 years | >175                   | >225                     |
 | >80 years   | >250                   | >250                     |
 ```
-
-```
-Regular OCR                            DocVision
-────────────────────                   ─────────────────
-Age group NT-proBNP (pg/ml)            | Age group   | NT-proBNP Men (pg/mL)  | NT-proBNP Women (pg/mL)  |
-Men Women                              |-------------|------------------------|--------------------------|
-<60 years >75 >125                     | <60 years   | >75                    | >125                     |
-60-69 years >125 >175                  | 60–69 years | >125                   | >175                     |
-70-79 years >175 >225                  | 70–79 years | >175                   | >225                     |
->80 years >250 >250                    | >80 years   | >250                   | >250                     |
-```
                                 
-
 The nested "Men" / "Women" sub-headers under "NT-proBNP (pg/mL)" are flattened into
 self-contained column names — every cell value is unambiguously tied to its row and column.
 This is **real output**, not a handcrafted example.

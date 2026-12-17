@@ -298,7 +298,7 @@ Men Women
 >80 years >250 >250
 ```
 
-*DocVision's extracted output:*
+*DocVision's output:*
 ```markdown
 [TABLE]
 | Age group   | NT-proBNP Men (pg/mL)  | NT-proBNP Women (pg/mL)  |
